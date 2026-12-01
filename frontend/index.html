@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEHU Assist — Graphic Era Hill University, Dehradun</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">GE</div>
+        <div>
+          <h1>GEHU Assist</h1>
+          <p>Dehradun · Clement Town</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="chat">💬 Student Chat</button>
+        <button class="nav-btn" data-tab="kb">📚 Knowledge Base</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <h3>Quick Topics</h3>
+        <div class="quick-chips">
+          <button class="chip" data-q="What is the B.Tech, BCA, BBA, and MBA fee structure at GEHU Dehradun?">Fee Structure</button>
+          <button class="chip" data-q="What are the bus routes and bus fees at GEHU Dehradun?">Bus Routes & Fees</button>
+          <button class="chip" data-q="What is the back paper fee and how do I apply on ERP?">Back Paper Fee</button>
+          <button class="chip" data-q="Where is the GEHU Dehradun campus and what facilities are there?">Campus Area & Facilities</button>
+          <button class="chip" data-q="What are the hostel fees and facilities at GEHU Dehradun?">Hostel & Mess</button>
+          <button class="chip" data-q="What are the official contact numbers, emails, and ERP links for GEHU Dehradun?">Contacts & ERP</button>
+          <button class="chip" data-q="I want PYQs">PYQs Archive</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section api-box">
+        <h3>AI Engine</h3>
+        <div class="status-pill" id="engineStatus">Checking...</div>
+        <label class="input-label" for="apiKeyInput">Gemini API Key (optional)</label>
+        <div class="key-row">
+          <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" />
+          <button id="saveKeyBtn" class="btn-secondary">Save</button>
+        </div>
+        <p class="hint">Works out-of-the-box with built-in local RAG. Add a Gemini key for natural conversational answers.</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <!-- Chat View -->
+      <section id="chatView" class="view active">
+        <header class="topbar">
+          <div>
+            <h2>Graphic Era Hill University — Student Assistant</h2>
+            <p class="subtitle">Ask anything about fees, bus routes, back paper exams, campus facilities, hostels, or admissions.</p>
+          </div>
+          <button id="clearChatBtn" class="btn-ghost">Clear Chat</button>
+        </header>
+
+        <div id="messages" class="messages">
+          <div class="message bot">
+            <div class="avatar">GE</div>
+            <div class="bubble">
+              <p><strong>Welcome to GEHU Assist!</strong> I'm trained on Graphic Era Hill University, Dehradun (Clement Town) information.</p>
+              <p>Try asking me about:</p>
+              <ul>
+                <li><strong>Fee Structure</strong> (B.Tech, BCA, BBA, MBA, scholarships)</li>
+                <li><strong>Bus Routes & Transport Fees</strong> across Dehradun</li>
+                <li><strong>Back Paper / Supplementary Exam Fees</strong> & ERP steps</li>
+                <li><strong>Campus Area, Library, Hostel & Contacts</strong></li>
+              </ul>
+              <p class="muted">You can also upload official GEHU PDFs or scrape <code>gehu.ac.in</code> pages in the <strong>Knowledge Base</strong> tab.</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="chatForm" class="chat-input-bar">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask about GEHU Dehradun (e.g., What is the back paper fee?)"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="sendBtn" class="btn-primary">Send</button>
+        </form>
+      </section>
+
+      <!-- Knowledge Base View -->
+      <section id="kbView" class="view">
+        <header class="topbar">
+          <div>
+            <h2>Knowledge Base & Training</h2>
+            <p class="subtitle">Upload college PDFs, scrape GEHU web pages, or add custom Q&A entries. Changes take effect immediately.</p>
+          </div>
+          <span class="badge" id="kbCountBadge">0 entries</span>
+        </header>
+
+        <div class="kb-grid">
+          <div class="card">
+            <h3>📄 Upload Document</h3>
+            <p class="hint">Supports <code>.pdf</code>, <code>.txt</code>, <code>.md</code>, or <code>.json</code> (e.g., fee circulars, bus route charts).</p>
+            <form id="uploadForm" class="stack-form">
+              <input type="text" id="uploadCategory" placeholder="Category (e.g., Bus Routes)" value="Official Circular" />
+              <input type="file" id="uploadFile" accept=".pdf,.txt,.md,.json" required />
+              <button type="submit" class="btn-primary">Upload & Train</button>
+            </form>
+            <div id="uploadStatus" class="form-status"></div>
+          </div>
+
+          <div class="card">
+            <h3>🌐 Import Website URL</h3>
+            <p class="hint">Fetch and index any public webpage (e.g., <code>https://www.gehu.ac.in/...</code>).</p>
+            <form id="urlForm" class="stack-form">
+              <input type="url" id="ingestUrl" placeholder="https://www.gehu.ac.in/..." required />
+              <input type="text" id="ingestCategory" placeholder="Category (e.g., Admissions)" value="GEHU Website" />
+              <button type="submit" class="btn-primary">Fetch & Train</button>
+            </form>
+            <div id="urlStatus" class="form-status"></div>
+          </div>
+
+          <div class="card full-span">
+            <h3>✏️ Add Custom Fact / Q&A</h3>
+            <form id="customForm" class="stack-form">
+              <div class="row-2">
+                <input type="text" id="customTitle" placeholder="Title (e.g., Canteen Timings)" required />
+                <input type="text" id="customCategory" placeholder="Category (e.g., Campus)" value="Campus" required />
+              </div>
+              <textarea id="customContent" rows="3" placeholder="Write the exact details here..." required></textarea>
+              <button type="submit" class="btn-primary">Add to Knowledge Base</button>
+            </form>
+            <div id="customStatus" class="form-status"></div>
+          </div>
+        </div>
+
+        <div class="kb-list-header">
+          <h3>Stored Knowledge Entries</h3>
+          <input type="search" id="kbSearch" placeholder="Filter entries..." />
+        </div>
+        <div id="kbList" class="kb-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>
