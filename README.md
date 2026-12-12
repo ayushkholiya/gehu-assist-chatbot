@@ -1,5 +1,7 @@
 # GEHU Assist — Graphic Era Hill University (Dehradun) AI Chatbot
 
+**Live Demo:** https://gehu-assist-chatbot.onrender.com
+
 An AI-powered RAG chatbot for **Graphic Era Hill University (GEHU), Dehradun Campus (Clement Town)** that answers student & parent questions about fee structure, bus routes & fees, back paper fees, campus facilities, hostels, library, and official contacts.
 
 ## Features
