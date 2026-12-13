@@ -170,12 +170,68 @@ class CollegeRAG:
             )
         return results
 
+    @staticmethod
+    def _small_talk_reply(query: str) -> str | None:
+        cleaned = re.sub(r"[^a-z0-9\s]", " ", query.lower())
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        if not cleaned or len(cleaned.split()) > 6:
+            return None
+
+        greetings = {"hi", "hii", "hiii", "hello", "helloo", "hey", "heyy", "yo", "sup", "namaste", "good morning", "good afternoon", "good evening", "gm", "hi there", "hello there", "hey there"}
+        if cleaned in greetings:
+            return (
+                "Hey there! 👋 I'm **GEHU Assist**, your Graphic Era Hill University (Dehradun) companion.\n\n"
+                "How can I help you today? You can ask me about:\n"
+                "- **Fee structure** (B.Tech, BCA, BBA, MBA, MCA, Law, Pharmacy, etc.)\n"
+                "- **Bus routes & fees** across Dehradun\n"
+                "- **Back paper / remedial fees** & 75% attendance rules\n"
+                "- **PYQs** (say **\"I want PYQs\"** to browse by course, branch, year & semester!)\n"
+                "- **Campus area, placements, hostel, library, or contacts**"
+            )
+
+        if any(p in cleaned for p in ("how are you", "how r u", "whats up", "what s up", "how is it going")):
+            return (
+                "I'm doing great and ready to help! 😊\n\n"
+                "What would you like to know about **GEHU Dehradun** — fees, bus routes, back paper exams, placements, or PYQs?"
+            )
+
+        if cleaned in {"thanks", "thank you", "thank u", "thx", "ty", "thanks a lot", "thank you so much", "shukriya", "ok thanks", "okay thanks"}:
+            return (
+                "You're welcome! 😊 Let me know anytime you need help with **GEHU Dehradun** info or PYQs."
+            )
+
+        if cleaned in {"bye", "goodbye", "good bye", "see you", "see ya", "good night", "gn", "ok bye", "okay bye"}:
+            return (
+                "Bye! Have a great day ahead — all the best with your studies at **GEHU**! 👋"
+            )
+
+        if any(p in cleaned for p in ("who are you", "what are you", "what can you do", "help", "what do you know")):
+            return (
+                "I'm **GEHU Assist** — an AI chatbot built for **Graphic Era Hill University (Dehradun, Clement Town)**!\n\n"
+                "I can help you with:\n"
+                "- **Course fees & scholarships** (B.Tech, BCA, BBA, MBA, MCA, M.Tech, B.Com, B.Sc, BA LLB, B.Pharm)\n"
+                "- **Bus routes & transport fees**\n"
+                "- **Back paper fee, remedial fee & 75% attendance rules**\n"
+                "- **2,625+ PYQs** (say **\"I want PYQs\"** to open the interactive folder picker)\n"
+                "- **Campus facilities, sports, hostel, library, placements & official contacts**"
+            )
+
+        return None
+
     def answer(
         self,
         query: str,
         history: list[dict[str, str]] | None = None,
         api_key: str | None = None,
     ) -> dict[str, Any]:
+        small_talk = self._small_talk_reply(query)
+        if small_talk:
+            return {
+                "answer": small_talk,
+                "sources": [],
+                "mode": "local-rag",
+            }
+
         retrieved = self.retrieve(query, top_k=4)
         is_pyq = any(k in query.lower() for k in PYQ_KEYWORDS)
         pyq_hits = self.search_pyqs(query, limit=10) if is_pyq else []
