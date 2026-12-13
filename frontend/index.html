@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="GEHU Assist" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>GEHU Assist — Graphic Era Hill University, Dehradun</title>
-  <link rel="stylesheet" href="/static/styles.css?v=6" />
+  <link rel="stylesheet" href="/static/styles.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
@@ -64,6 +64,7 @@
             <p class="subtitle">Ask anything about fees, bus routes, back paper exams, campus facilities, hostels, or admissions.</p>
           </div>
           <div class="topbar-actions">
+            <button id="voiceToggleBtn" class="icon-btn" aria-label="Toggle voice replies" title="Voice replies: Off">🔇</button>
             <button id="themeToggleBtn" class="icon-btn theme-toggle" aria-label="Toggle Light/Dark theme" title="Toggle theme">🌙</button>
             <button id="clearChatBtn" class="btn-ghost">Clear</button>
           </div>
@@ -90,10 +91,11 @@
           <input
             type="text"
             id="chatInput"
-            placeholder="Ask about GEHU Dehradun (e.g., What is the back paper fee?)"
+            placeholder="Ask or tap 🎤 to talk..."
             autocomplete="off"
             required
           />
+          <button type="button" id="micBtn" class="icon-btn mic-btn" aria-label="Speak your question" title="Voice input">🎤</button>
           <button type="submit" id="sendBtn" class="btn-primary">Send</button>
         </form>
       </section>
@@ -158,6 +160,6 @@
     </main>
   </div>
 
-  <script src="/static/app.js?v=5"></script>
+  <script src="/static/app.js?v=7"></script>
 </body>
 </html>

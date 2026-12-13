@@ -290,7 +290,7 @@ function appendMessage(role, text, sources = [], mode = "") {
   return wrapper;
 }
 
-async function streamBotMessage(text, sources = [], mode = "") {
+async function streamBotMessage(text, sources = [], mode = "", suggestions = []) {
   const wrapper = document.createElement("div");
   wrapper.className = "message bot";
 
@@ -320,8 +320,105 @@ async function streamBotMessage(text, sources = [], mode = "") {
   if (sources.length > 0) {
     bubble.appendChild(buildSourcesBox(sources, mode));
   }
+  if (suggestions && suggestions.length > 0) {
+    const fDiv = document.createElement("div");
+    fDiv.className = "followup-chips";
+    suggestions.forEach((label) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "followup-chip";
+      btn.textContent = label;
+      btn.addEventListener("click", () => sendQuestion(label));
+      fDiv.appendChild(btn);
+    });
+    bubble.appendChild(fDiv);
+  }
   messagesEl.scrollTop = messagesEl.scrollHeight;
+  speakText(text);
   return wrapper;
+}
+
+const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+const micBtn = document.getElementById("micBtn");
+let voiceEnabled = localStorage.getItem("gehu_voice") === "on";
+
+function updateVoiceIcon() {
+  if (!voiceToggleBtn) return;
+  voiceToggleBtn.textContent = voiceEnabled ? "🔊" : "🔇";
+  voiceToggleBtn.title = voiceEnabled ? "Voice replies: On" : "Voice replies: Off";
+}
+updateVoiceIcon();
+
+if (voiceToggleBtn) {
+  voiceToggleBtn.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    localStorage.setItem("gehu_voice", voiceEnabled ? "on" : "off");
+    updateVoiceIcon();
+    if (!voiceEnabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  });
+}
+
+function speakText(raw) {
+  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+  const plain = raw
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/[#*_`>~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 420);
+  if (!plain) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(plain);
+  utter.lang = "en-IN";
+  utter.rate = 1.02;
+  window.speechSynthesis.speak(utter);
+}
+
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (micBtn) {
+  if (!SpeechRec) {
+    micBtn.style.display = "none";
+  } else {
+    const recognition = new SpeechRec();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    let listening = false;
+    micBtn.addEventListener("click", () => {
+      if (listening) {
+        recognition.stop();
+        return;
+      }
+      try {
+        recognition.start();
+      } catch {
+        // Ignore if already started
+      }
+    });
+
+    recognition.onstart = () => {
+      listening = true;
+      micBtn.classList.add("listening");
+    };
+    recognition.onend = () => {
+      listening = false;
+      micBtn.classList.remove("listening");
+    };
+    recognition.onerror = () => {
+      listening = false;
+      micBtn.classList.remove("listening");
+    };
+    recognition.onresult = (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript || "";
+      if (transcript.trim()) {
+        chatInput.value = transcript;
+        sendQuestion(transcript);
+      }
+    };
+  }
 }
 
 async function sendQuestion(question) {
@@ -360,7 +457,7 @@ async function sendQuestion(question) {
     const data = await res.json();
     typing.remove();
     const answer = data.answer || "Sorry, I could not generate an answer.";
-    await streamBotMessage(answer, data.sources || [], data.mode || "");
+    await streamBotMessage(answer, data.sources || [], data.mode || "", data.suggestions || []);
     chatHistory.push({ role: "assistant", content: answer });
   } catch (err) {
     typing.remove();
