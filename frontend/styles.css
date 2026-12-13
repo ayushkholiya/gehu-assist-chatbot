@@ -327,6 +327,7 @@ textarea:focus {
   margin: 0;
   font-size: 17px;
   font-weight: 700;
+  color: var(--text);
 }
 
 .subtitle {
@@ -378,6 +379,7 @@ textarea:focus {
 
 .bubble {
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 16px;
@@ -516,6 +518,7 @@ textarea:focus {
 .card h3 {
   margin: 0 0 6px;
   font-size: 15.5px;
+  color: var(--text);
 }
 
 .full-span {
@@ -595,6 +598,7 @@ textarea:focus {
 .kb-item h4 {
   margin: 0 0 4px;
   font-size: 14.5px;
+  color: var(--text);
 }
 
 .kb-meta {
