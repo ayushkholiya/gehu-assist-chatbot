@@ -705,5 +705,33 @@
     "title": "PYQs — MTECH (Sem 4)",
     "source": "in-gehu.in/pyqs",
     "content": "Previous Year Question Papers for MTECH Sem 4 from in-gehu.in/pyqs. Subjects covered: Full Stack Web Development: mcs427_endsem_2025_jun.pdf (https://in-gehu.in/courses/MTECH/Sem%204/Full%20Stack%20Web%20Development/mcs427_endsem_2025_jun.pdf), mcs427_midsem_2025_mar.pdf (https://in-gehu.in/courses/MTECH/Sem%204/Full%20Stack%20Web%20Development/mcs427_midsem_2025_mar.pdf); Soft Computing: mcs401_endsem_2025_jun.pdf (https://in-gehu.in/courses/MTECH/Sem%204/Soft%20Computing/mcs401_endsem_2025_jun.pdf), mcs401_midsem_2025_mar.pdf (https://in-gehu.in/courses/MTECH/Sem%204/Soft%20Computing/mcs401_midsem_2025_mar.pdf)."
+  },
+  {
+    "id": "scrape-admissions-gecet",
+    "category": "Admissions & GECET",
+    "title": "GEHU Dehradun Admissions Process & GECET Entrance Test",
+    "source": "Official GEHU Website (apply.gehu.ac.in)",
+    "content": "Graphic Era Hill University (GEHU), Dehradun offers over 70 UG, PG, and diploma programs across Engineering, Computer Applications, Management, Commerce, Law, Pharmacy, Allied Sciences, Humanities, Design, and Agriculture. Apply online via https://apply.gehu.ac.in. Admissions are merit-based on qualifying exams or national/state entrance scores. GEHU also conducts the Graphic Era Common Entrance Test (GECET), offering tuition fee waivers up to 100% based on test performance. Uttarakhand domicile students receive state concessions."
+  },
+  {
+    "id": "scrape-scholarships-detailed",
+    "category": "Scholarships & Fee Waiver",
+    "title": "Detailed Scholarships, Girl Child & Defence Concessions",
+    "source": "Official GEHU Website (gehu.ac.in)",
+    "content": "Scholarships and fee concessions at GEHU Dehradun include: (1) Merit-Based Academic Scholarships based on qualifying exam percentages, locked in for the course duration subject to maintaining the required SGPA and clearing papers without backlogs; (2) Female Candidates: 10% additional scholarship/concession on net tuition fees; (3) Wards of Defence Personnel: 5% fee concession; (4) GECET Scholarships: up to 100% tuition fee waiver based on GECET rank/score; (5) Uttarakhand & Hill State Domicile fee concession; (6) Government Post-Matric Scholarships for eligible category students."
+  },
+  {
+    "id": "scrape-schools-departments",
+    "category": "Courses & Schools",
+    "title": "GEHU Dehradun Schools & Departments",
+    "source": "Official GEHU Website (gehu.ac.in)",
+    "content": "GEHU Dehradun organizes programs under specialized schools: Engineering & Technology (CSE, AI/ML, IoT, Civil, Mechanical, ECE, BCA, MCA, M.Tech); Management & Commerce (BBA including Business Analytics & Hospital Administration, MBA, B.Com Hons., B.Voc Accounting & Finance); School of Law (5-year integrated B.A. LL.B. & B.B.A. LL.B.); School of Pharmacy (PCI-approved B.Pharm & M.Pharm); plus Allied Sciences, Humanities, Design, Animation, Nursing, Hotel Management, and Agriculture."
+  },
+  {
+    "id": "scrape-portals-links",
+    "category": "Examinations & Notices",
+    "title": "Official Academic Calendar, Exam Portal & Notices Links",
+    "source": "Official GEHU Website (gehu.ac.in)",
+    "content": "Official GEHU Dehradun portals for live circulars and schedules: Academic Calendar (odd/even semester schedules): https://www.gehu.ac.in/content/gehu/dehradun/en/academics/academic-calendar.html | Exam Portal (date sheets, admit cards, back paper notices, seating plans): https://www.gehu.ac.in/content/gehu/dehradun/en/exam-portal.html | Notices & Events (registration deadlines, circulars): https://www.gehu.ac.in/content/gehu/dehradun/en/notices-and-events.html | Admissions Portal: https://apply.gehu.ac.in | Student ERP: https://student.gehu.ac.in"
   }
 ]
