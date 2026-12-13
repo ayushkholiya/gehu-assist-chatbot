@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="GEHU Assist" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>GEHU Assist — Graphic Era Hill University, Dehradun</title>
-  <link rel="stylesheet" href="/static/styles.css?v=7" />
+  <link rel="stylesheet" href="/static/styles.css?v=8" />
 </head>
 <body>
   <div class="app-shell">
@@ -91,13 +91,17 @@
           <input
             type="text"
             id="chatInput"
-            placeholder="Ask or tap 🎤 to talk..."
+            placeholder="Ask or tap 🎤 in the corner to talk..."
             autocomplete="off"
             required
           />
-          <button type="button" id="micBtn" class="icon-btn mic-btn" aria-label="Speak your question" title="Voice input">🎤</button>
           <button type="submit" id="sendBtn" class="btn-primary">Send</button>
         </form>
+
+        <div class="voice-corner" aria-label="Voice controls">
+          <button type="button" id="cornerSpeakerBtn" class="voice-fab-small" aria-label="Toggle voice replies" title="Voice replies: Off">🔇</button>
+          <button type="button" id="micBtn" class="voice-fab" aria-label="Tap to speak" title="Tap to speak">🎤</button>
+        </div>
       </section>
 
       <!-- Knowledge Base View -->
@@ -160,6 +164,6 @@
     </main>
   </div>
 
-  <script src="/static/app.js?v=7"></script>
+  <script src="/static/app.js?v=8"></script>
 </body>
 </html>

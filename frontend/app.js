@@ -339,26 +339,35 @@ async function streamBotMessage(text, sources = [], mode = "", suggestions = [])
 }
 
 const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+const cornerSpeakerBtn = document.getElementById("cornerSpeakerBtn");
 const micBtn = document.getElementById("micBtn");
 let voiceEnabled = localStorage.getItem("gehu_voice") === "on";
 
 function updateVoiceIcon() {
-  if (!voiceToggleBtn) return;
-  voiceToggleBtn.textContent = voiceEnabled ? "🔊" : "🔇";
-  voiceToggleBtn.title = voiceEnabled ? "Voice replies: On" : "Voice replies: Off";
+  const icon = voiceEnabled ? "🔊" : "🔇";
+  const label = voiceEnabled ? "Voice replies: On" : "Voice replies: Off";
+  if (voiceToggleBtn) {
+    voiceToggleBtn.textContent = icon;
+    voiceToggleBtn.title = label;
+  }
+  if (cornerSpeakerBtn) {
+    cornerSpeakerBtn.textContent = icon;
+    cornerSpeakerBtn.title = label;
+  }
 }
 updateVoiceIcon();
 
-if (voiceToggleBtn) {
-  voiceToggleBtn.addEventListener("click", () => {
-    voiceEnabled = !voiceEnabled;
-    localStorage.setItem("gehu_voice", voiceEnabled ? "on" : "off");
-    updateVoiceIcon();
-    if (!voiceEnabled && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  });
+function toggleVoiceReplies() {
+  voiceEnabled = !voiceEnabled;
+  localStorage.setItem("gehu_voice", voiceEnabled ? "on" : "off");
+  updateVoiceIcon();
+  if (!voiceEnabled && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
 }
+
+if (voiceToggleBtn) voiceToggleBtn.addEventListener("click", toggleVoiceReplies);
+if (cornerSpeakerBtn) cornerSpeakerBtn.addEventListener("click", toggleVoiceReplies);
 
 function speakText(raw) {
   if (!voiceEnabled || !("speechSynthesis" in window)) return;
@@ -379,7 +388,12 @@ function speakText(raw) {
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (micBtn) {
   if (!SpeechRec) {
-    micBtn.style.display = "none";
+    micBtn.addEventListener("click", () => {
+      appendMessage(
+        "bot",
+        "Voice mic isn't supported in this browser window. Open **https://gehu-assist-chatbot.onrender.com** in **Chrome, Edge, or Safari** to talk with your mic! (Speaker replies `🔊` work right here.)"
+      );
+    });
   } else {
     const recognition = new SpeechRec();
     recognition.lang = "en-IN";
