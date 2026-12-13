@@ -387,6 +387,26 @@ const sidebarBackdropEl = document.getElementById("sidebarBackdrop");
 const closeSidebarBtn = document.getElementById("closeSidebarBtn");
 const isMobileViewport = () => window.matchMedia("(max-width: 860px)").matches;
 
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  localStorage.setItem("gehu_theme", isDark ? "dark" : "light");
+  document.querySelectorAll(".theme-toggle").forEach((btn) => {
+    btn.textContent = isDark ? "☀️" : "🌙";
+  });
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0f172a" : "#f4f6f9");
+}
+
+applyTheme(localStorage.getItem("gehu_theme") || "light");
+
+document.querySelectorAll(".theme-toggle").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(current === "dark" ? "light" : "dark");
+  });
+});
+
 function openSidebar() {
   if (!sidebarEl || !sidebarBackdropEl) return;
   sidebarEl.classList.add("open");

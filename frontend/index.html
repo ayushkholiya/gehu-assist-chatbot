@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#f4f6f9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="GEHU Assist" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>GEHU Assist — Graphic Era Hill University, Dehradun</title>
-  <link rel="stylesheet" href="/static/styles.css?v=4" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -63,7 +63,10 @@
             <h2>Graphic Era Hill University — Student Assistant</h2>
             <p class="subtitle">Ask anything about fees, bus routes, back paper exams, campus facilities, hostels, or admissions.</p>
           </div>
-          <button id="clearChatBtn" class="btn-ghost">Clear</button>
+          <div class="topbar-actions">
+            <button id="themeToggleBtn" class="icon-btn theme-toggle" aria-label="Toggle Light/Dark theme" title="Toggle theme">🌙</button>
+            <button id="clearChatBtn" class="btn-ghost">Clear</button>
+          </div>
         </header>
 
         <div id="messages" class="messages">
@@ -103,7 +106,10 @@
             <h2>Knowledge Base & Training</h2>
             <p class="subtitle">Upload college PDFs, scrape GEHU web pages, or add custom Q&A entries. Changes take effect immediately.</p>
           </div>
-          <span class="badge" id="kbCountBadge">0 entries</span>
+          <div class="topbar-actions">
+            <button class="icon-btn theme-toggle" aria-label="Toggle Light/Dark theme" title="Toggle theme">🌙</button>
+            <span class="badge" id="kbCountBadge">0 entries</span>
+          </div>
         </header>
 
         <div class="kb-grid">
@@ -152,6 +158,6 @@
     </main>
   </div>
 
-  <script src="/static/app.js?v=4"></script>
+  <script src="/static/app.js?v=5"></script>
 </body>
 </html>
