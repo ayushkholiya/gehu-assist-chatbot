@@ -2,19 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GEHU Assist" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>GEHU Assist — Graphic Era Hill University, Dehradun</title>
-  <link rel="stylesheet" href="/static/styles.css?v=3" />
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar">
       <div class="brand">
         <div class="brand-badge">GE</div>
-        <div>
+        <div class="brand-text">
           <h1>GEHU Assist</h1>
           <p>Dehradun · Clement Town</p>
         </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
       </div>
 
       <nav class="nav-tabs" aria-label="Main navigation">
@@ -51,11 +58,12 @@
       <!-- Chat View -->
       <section id="chatView" class="view active">
         <header class="topbar">
-          <div>
+          <button class="icon-btn mobile-only menu-toggle-btn" aria-label="Open menu">☰</button>
+          <div class="topbar-text">
             <h2>Graphic Era Hill University — Student Assistant</h2>
             <p class="subtitle">Ask anything about fees, bus routes, back paper exams, campus facilities, hostels, or admissions.</p>
           </div>
-          <button id="clearChatBtn" class="btn-ghost">Clear Chat</button>
+          <button id="clearChatBtn" class="btn-ghost">Clear</button>
         </header>
 
         <div id="messages" class="messages">
@@ -90,7 +98,8 @@
       <!-- Knowledge Base View -->
       <section id="kbView" class="view">
         <header class="topbar">
-          <div>
+          <button class="icon-btn mobile-only menu-toggle-btn" aria-label="Open menu">☰</button>
+          <div class="topbar-text">
             <h2>Knowledge Base & Training</h2>
             <p class="subtitle">Upload college PDFs, scrape GEHU web pages, or add custom Q&A entries. Changes take effect immediately.</p>
           </div>
@@ -143,6 +152,6 @@
     </main>
   </div>
 
-  <script src="/static/app.js?v=3"></script>
+  <script src="/static/app.js?v=4"></script>
 </body>
 </html>

@@ -340,7 +340,7 @@ async function sendQuestion(question) {
       appendMessage("bot", `Could not load PYQ archive: ${err.message}`);
     } finally {
       sendBtn.disabled = false;
-      chatInput.focus();
+      if (!isMobileViewport()) chatInput.focus();
     }
     return;
   }
@@ -367,7 +367,7 @@ async function sendQuestion(question) {
     appendMessage("bot", `Connection error: ${err.message}`);
   } finally {
     sendBtn.disabled = false;
-    chatInput.focus();
+    if (!isMobileViewport()) chatInput.focus();
   }
 }
 
@@ -382,8 +382,35 @@ clearChatBtn.addEventListener("click", () => {
   appendMessage("bot", "Chat cleared! Ask me anything about **GEHU Dehradun (Clement Town)**.");
 });
 
+const sidebarEl = document.getElementById("sidebar");
+const sidebarBackdropEl = document.getElementById("sidebarBackdrop");
+const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+const isMobileViewport = () => window.matchMedia("(max-width: 860px)").matches;
+
+function openSidebar() {
+  if (!sidebarEl || !sidebarBackdropEl) return;
+  sidebarEl.classList.add("open");
+  sidebarBackdropEl.classList.add("open");
+}
+
+function closeSidebar() {
+  if (!sidebarEl || !sidebarBackdropEl) return;
+  sidebarEl.classList.remove("open");
+  sidebarBackdropEl.classList.remove("open");
+}
+
+document.querySelectorAll(".menu-toggle-btn").forEach((btn) => {
+  btn.addEventListener("click", openSidebar);
+});
+if (closeSidebarBtn) closeSidebarBtn.addEventListener("click", closeSidebar);
+if (sidebarBackdropEl) sidebarBackdropEl.addEventListener("click", closeSidebar);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSidebar();
+});
+
 document.querySelectorAll(".chip").forEach((btn) => {
   btn.addEventListener("click", () => {
+    closeSidebar();
     switchTab("chat");
     sendQuestion(btn.dataset.q);
   });
@@ -393,6 +420,7 @@ function switchTab(tab) {
   document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   document.getElementById("chatView").classList.toggle("active", tab === "chat");
   document.getElementById("kbView").classList.toggle("active", tab === "kb");
+  closeSidebar();
   if (tab === "kb") loadKnowledge();
 }
 
